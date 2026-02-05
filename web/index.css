@@ -1,0 +1,551 @@
+/* =========================
+   Fuente y Reset
+   ========================= */
+html, body {
+  background: transparent !important;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background-color: transparent !important;
+}
+
+@font-face {
+  font-family: 'roboto';
+  src: url("../roboto.ttf");
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'roboto', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: transparent;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  color: #f0f0f0;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* =========================
+   Contenedor Principal - Transparent Orange
+   ========================= */
+#container {
+  position: absolute;
+  top: 5%;
+  left: 5%;
+  width: 450px;
+  max-width: 90%;
+  max-height: 90vh;
+  background: rgba(255, 165, 0, 0.08); /* soft orange tint */
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 165, 0, 0.2);
+  border-radius: 20px;
+  box-shadow:
+    0 25px 45px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  cursor: default;
+  overflow: hidden;
+}
+
+/* =========================
+   Header Moderno Orange
+   ========================= */
+#header {
+  background: linear-gradient(135deg, rgba(255, 165, 0, 0.15) 0%, rgba(255, 200, 0, 0.05) 100%);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  border-bottom: 1px solid rgba(255, 140, 0, 0.1);
+  position: relative;
+}
+
+#header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 140, 0, 0.4), transparent);
+}
+
+#header .title {
+  font-size: 22px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ffa500 0%, #ffd700 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+#header ul {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+  background: rgba(255, 140, 0, 0.05);
+  border-radius: 12px;
+  padding: 4px;
+}
+
+#header li {
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  color: #ffb74d;
+}
+
+#header li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 165, 0, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+#header li:hover::before {
+  left: 100%;
+}
+
+#header li:hover,
+#header li.selected {
+  background: rgba(255, 140, 0, 0.15);
+  color: #ffa500;
+  transform: translateY(-1px);
+}
+
+#header li.selected {
+  background: rgba(255, 140, 0, 0.2);
+  box-shadow: 0 4px 12px rgba(255, 140, 0, 0.3);
+  color: #ff8c00;
+}
+
+/* Botón cerrar moderno orange */
+#header .close {
+  font-size: 16px;
+  font-weight: 300;
+  color: #ffa500;
+  background: rgba(255, 165, 0, 0.1);
+  border: 1px solid rgba(255, 165, 0, 0.2);
+  border-radius: 10px;
+  width: 28px;
+  height: 28px;
+  text-align: center;
+  line-height: 26px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+#header .close:hover {
+  color: #ff6b00;
+  background: rgba(255, 107, 0, 0.2);
+  border-color: rgba(255, 107, 0, 0.4);
+  transform: rotate(90deg);
+}
+
+/* =========================
+   Barra de Búsqueda
+   ========================= */
+.search-container {
+  padding: 15px 20px;
+  border-bottom: 1px solid rgba(255, 165, 0, 0.1);
+  background: rgba(255, 165, 0, 0.05);
+}
+
+.search-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 165, 0, 0.3);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffcc80;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #ffa500;
+  box-shadow: 0 0 0 2px rgba(255, 165, 0, 0.2);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.search-input::placeholder {
+  color: #ffb74d;
+  opacity: 0.7;
+}
+
+/* =========================
+   Contenido Principal
+   ========================= */
+#menu {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: calc(100% - 130px);
+  overflow: hidden;
+}
+
+.content, .impounded_content {
+  flex: 1;
+  margin: 8px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 140, 0, 0.3) transparent;
+  background: rgba(255, 165, 0, 0.03);
+  border-radius: 16px;
+  padding: 15px;
+  position: relative;
+  border: 1px solid rgba(255, 165, 0, 0.05);
+}
+
+.content::-webkit-scrollbar,
+.impounded_content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.content::-webkit-scrollbar-track,
+.impounded_content::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 3px;
+}
+
+.content::-webkit-scrollbar-thumb,
+.impounded_content::-webkit-scrollbar-thumb {
+  background: rgba(255, 140, 0, 0.3);
+  border-radius: 3px;
+}
+
+.content::-webkit-scrollbar-thumb:hover,
+.impounded_content::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 140, 0, 0.5);
+}
+
+.content h2,
+.impounded_content h2 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 17px;
+  color: #ffb74d;
+  text-align: center;
+  width: 100%;
+  padding: 0 20px;
+  font-weight: 400;
+}
+
+/* =========================
+   Vehículos - Tarjetas Modernas Orange
+   ========================= */
+.vehicle-listing {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 12px 0;
+  padding: 20px 20px 20px 70px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 165, 0, 0.1);
+  background: linear-gradient(135deg, rgba(255, 165, 0, 0.1) 0%, rgba(255, 200, 0, 0.05) 100%);
+  width: 100%;
+  font-size: 14px;
+  color: #fff;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.6s forwards;
+  backdrop-filter: blur(10px);
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vehicle-listing:hover {
+  background: linear-gradient(135deg, rgba(255, 165, 0, 0.15) 0%, rgba(255, 200, 0, 0.08) 100%);
+  border-color: rgba(255, 165, 0, 0.4);
+  transform: translateY(-5px) scale(1.02);
+  box-shadow:
+    0 10px 30px rgba(255, 165, 0, 0.2),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.vehicle-listing::before {
+  content: "\f1b9";
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  position: absolute;
+  top: 50%;
+  left: 20px;
+  transform: translateY(-50%);
+  font-size: 20px;
+  color: #ffa500;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(255, 165, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 40px;
+  transition: all 0.4s ease;
+  border: 1px solid rgba(255, 165, 0, 0.3);
+}
+
+.vehicle-listing:hover::before {
+  color: #ffd700;
+  background: rgba(255, 165, 0, 0.3);
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 5px 15px rgba(255, 165, 0, 0.3);
+}
+
+.vehicle-listing > div {
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.vehicle-listing > div:last-of-type {
+  margin-bottom: 12px;
+}
+
+.vehicle-info {
+  font-weight: 500;
+  color: #ffe0b2;
+}
+
+.vehicle-value {
+  color: #ffcc80;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.vehicle-name {
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.vehicle-name:hover {
+  background: rgba(255, 165, 0, 0.1);
+  border-color: rgba(255, 165, 0, 0.3);
+}
+
+.vehicle-name.editing {
+  background: rgba(255, 165, 0, 0.2);
+  border-color: #ffa500;
+}
+
+.vehicle-name-input {
+  background: transparent;
+  border: none;
+  color: #ffd700;
+  font-weight: 600;
+  font-size: 14px;
+  width: 100%;
+  outline: none;
+  text-align: right;
+}
+
+/* Health and Fuel Bars */
+.health-bar, .fuel-bar {
+  height: 6px;
+  border-radius: 3px;
+  margin: 4px 0;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.health-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff4444, #ffaa00, #44ff44);
+  border-radius: 3px;
+  transition: width 0.5s ease;
+}
+
+.fuel-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff4444, #ffa500, #ffff44);
+  border-radius: 3px;
+  transition: width 0.5s ease;
+}
+
+.health-label, .fuel-label {
+  font-size: 11px;
+  color: #ffcc80;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2px;
+}
+
+/* Botones acción vehículos modernos orange */
+.vehicle-action {
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-weight: 600;
+  font-size: 13px;
+  color: #fff;
+  cursor: pointer;
+  border: none;
+  background: linear-gradient(135deg, #ff8c00 0%, #ff5722 100%);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100%;
+  margin-top: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.vehicle-action::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.vehicle-action:hover::before {
+  left: 100%;
+}
+
+.vehicle-action:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 20px rgba(255, 140, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.vehicle-action:active {
+  transform: translateY(0);
+}
+
+.vehicle-action.red {
+  background: linear-gradient(135deg, #ff6b00 0%, #e65100 100%);
+}
+
+.vehicle-action.red:hover {
+  box-shadow:
+    0 8px 20px rgba(255, 107, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+/* Estado vacío */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #ffb74d;
+}
+
+.empty-state::before {
+  content: "??";
+  font-size: 48px;
+  display: block;
+  margin-bottom: 16px;
+  opacity: 0.7;
+}
+
+/* =========================
+   Responsive
+   ========================= */
+@media (max-height: 700px) {
+  #container {
+    max-height: 95vh;
+    border-radius: 16px;
+  }
+
+  .vehicle-listing {
+    padding: 16px 16px 16px 60px;
+    margin: 8px 0;
+    border-radius: 12px;
+  }
+
+  .vehicle-listing::before {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+    border-radius: 8px;
+    left: 16px;
+  }
+
+  #header {
+    padding: 14px 20px;
+  }
+}
+
+/* Efectos de partículas suaves naranja */
+#container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(255, 140, 0, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 107, 0, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(255, 152, 0, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Efecto de brillo naranja */
+#container::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg,
+    transparent 0%,
+    rgba(255, 165, 0, 0.1) 30%,
+    rgba(255, 140, 0, 0.05) 50%,
+    rgba(255, 165, 0, 0.1) 70%,
+    transparent 100%);
+  border-radius: 22px;
+  z-index: -1;
+  pointer-events: none;
+  animation: shimmer 8s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+/* Additional fixes to ensure no black background */
+body > *:not(#container) {
+  background-color: transparent !important;
+}
+
+#root, #app, .main, .container, .wrapper {
+  background-color: transparent !important;
+}

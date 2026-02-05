@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Speedometer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="hud" class="hud hidden">
+        <div class="cluster">
+            <div class="topline">
+                <div class="speed-wrap">
+                    <span class="speed-value" id="speed">000</span>
+                    <span class="unit" id="unit">KPH</span>
+                </div>
+                <div class="gearline">
+                    <span class="label">GEAR</span>
+                    <span class="gear" id="gear">N</span>
+                </div>
+                <div id="seatbelt-bar" class="divider"></div>
+            </div>
+
+            <div class="stack">
+                <div class="rowline">
+                    <img class="icon" src="assets/speedometer.svg" alt="rpm" />
+                    <div class="track"><div id="rpm-bar" class="fill"></div></div>
+                </div>
+                <div class="rowline">
+                    <img class="icon" src="assets/fuel.svg" alt="fuel" />
+                    <div class="track"><div id="fuel-bar" class="fill fuel"></div></div>
+                </div>
+                <div class="rowline">
+                    <img class="icon" src="assets/repair.svg" alt="health" />
+                    <div class="track"><div id="health-bar" class="fill health"></div></div>
+                </div>
+            </div>
+
+            <div class="bottomline">
+                <audio id="seatbelt-on" src="assets/seatbelton.wav" preload="auto"></audio>
+                <audio id="seatbelt-off" src="assets/seatbeltoff.wav" preload="auto"></audio>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        window.addEventListener('message', (event) => {
+            if (!event || !event.data) return;
+            window.updateHud && window.updateHud(event.data);
+        });
+    </script>
+</body>
+</html>
+
+
