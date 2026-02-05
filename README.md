@@ -73,7 +73,7 @@ Here are some suggestions to improve performance:
 
 ```
 Original Author: Botz
-GitHub: [Your GitHub Link Here]
+
 ```
 
 Feel free to fork, modify, and improve upon this work. Just remember to give credit where it's due! 🙏
@@ -87,3 +87,4 @@ Feel free to fork, modify, and improve upon this work. Just remember to give cre
 ---
 
 *This project was a fun experiment in DUI-based HUDs. While not optimized for production use, it serves as a good learning resource for FiveM developers interested in 3D HUD systems.*
+
